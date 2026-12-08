@@ -157,8 +157,18 @@ qual_api contains python modules that are organized by task type.
 
 that stores all functions that need to be used for various tasks accross various scripts. This includes generating the token, pulling the list of surveys, and creating data frames required to analyze the survey responses. The final data frame is responses_df and will be used accross the script for anaylsis, where each script will make further transformations to responses_df depending on the task. There are additional functions that can be used for account management tasks to such as managing users, groups, mailing and contact lists, etc. Functions that only need to be run within 1 script(for a specific task after responses_df is loaded and cleaned) should be kept within that script. For example, the function translate_seperate_text_df in [translation.py](https://github.com/martinke11/Qualtrics_API_Program/blob/main/translation.py) is used for translation only and should be kept in the script doing the translation.
 
-import statement: <br /> import QualAPI as qa
-<br /> 
+import statement: 
+```python
+import qualtrics_api_toolkit.qual_api as qa
+from qualtrics_api_toolkit.utils import (
+    QUALTRICS_CREDS,
+    get_token,
+)
+```
+### Selecting Survey ###
+For scripts meant to be used with multiple surveys, the survey name needs to be passed every time. Scripts in this package incldude a feature that lists all surveys in a directory to select to avoid manual entry. Dropdown is created when using IDE, list is presented in bash.
+<img width="521" height="173" alt="image" src="https://github.com/user-attachments/assets/83ab8b4b-39f9-48be-88ed-d4260c0c1e9c" />
+
 
 ### Frequency & Count Report: [frequency_count_report.py](https://github.com/martinke11/Qualtrics_API_Program/blob/main/frequency_count_report.py)
 This script generates a report in word doc that includes:
