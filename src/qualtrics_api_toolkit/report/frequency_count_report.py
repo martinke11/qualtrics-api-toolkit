@@ -218,7 +218,19 @@ def add_chart_to_doc(doc, result_df, is_numeric=False):
         # Set x-axis and y-axis labels
         #ax.set_xlabel(chart_label, labelpad=10, ha='center')  # Center-align x-axis label
         #ax.set_ylabel('Count', labelpad=10, ha='center')  # Center-align y-axis label
+                # Wrap x-axis labels based on character length
+        wrapped_labels = [
+            textwrap.fill(
+                str(label).replace('\n', ' '),
+                width=12,
+                break_long_words=False,
+                break_on_hyphens=False
+            )
+            for label in result_df['Value']
+        ]
+        
         ax.set_xticks(range(len(result_df['Value'])))
+        ax.set_xticklabels(wrapped_labels, fontsize=9, ha='center')
         ax.set_yticks([5, 10, 15, 20])
         
         # Add light gray dotted horizontal gridlines

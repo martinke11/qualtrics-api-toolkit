@@ -19,7 +19,7 @@ def list_distributions(
     survey_id,
     distribution_request_type=None,
     mailing_list_id=None,
-    offset=None,
+    # offset=None, deprecated
     page_size=None,
     send_end_date=None,
     send_start_date=None,

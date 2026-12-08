@@ -151,5 +151,3 @@ def get_list_of_available_filters():
 
 
 
-
-

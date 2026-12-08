@@ -7,7 +7,7 @@ Created on Wed Jul 29 10:27:16 2026
 import requests
 
 # Groups
-def get_groups(base_url, token):
+def list_groups(base_url, token):
     """
     List Groups. Retrieves all groups.
 
@@ -95,10 +95,12 @@ def get_group_details(base_url, token, group_id):
     return response.json()
 
 
-# Missing update_group
+def update_group():
+    return
 
 
-# Missing Delete Group
+def delete_group():
+    return
 
 
 # Group Members
